@@ -1,0 +1,53 @@
+// What is inside an accord. It's filled by accord_card_controller.js and appears on hover.
+.accord-card {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 3;
+  padding: 16px;
+  background: $navy;
+  border: 1px solid $aqua;
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  font-size: 14px;
+  white-space: nowrap;
+  text-align: left;
+  pointer-events: none; // so the mouse can reach the row under the card
+}
+
+.cell-name:hover .accord-card {
+  display: block;
+}
+
+.accord-card:empty {
+  display: none !important;
+}
+
+.accord-card h3 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.accord-card p {
+  margin-bottom: 8px;
+  color: $light-steel;
+}
+
+.sheet .accord-card th,
+.sheet .accord-card td {
+  height: auto;
+  padding: 4px 0 4px 20px;
+  text-align: right;
+  font-weight: normal;
+}
+
+.sheet .accord-card th {
+  color: $light-steel;
+}
+
+.sheet .accord-card th:first-child,
+.sheet .accord-card td:first-child {
+  padding-left: 0;
+  text-align: left;
+}

@@ -1,0 +1,29 @@
+<div class="table-responsive panel mb-4">
+  <table class="table align-middle">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th class="text-end">IFRA max</th>
+        <th>Notes</th>
+        <th class="text-end">Usual dilution</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% ingredients.each do |ingredient| %>
+        <tr data-filter-target="item" data-name="<%= ingredient.name %>">
+          <td><%= ingredient.name %></td>
+          <td class="text-end"><%= ifra_limit(ingredient) %></td>
+          <td class="small text-secondary"><%= ingredient.ifra_note %></td>
+          <td class="text-end"><%= ingredient.default_dilution ? "#{without_zeros(ingredient.default_dilution)}%" : "–" %></td>
+          <td class="text-end">
+            <% if ingredient.user %>
+              <%= link_to "Edit", edit_ingredient_path(ingredient), class: "me-2" %>
+              <%= link_to "Delete", ingredient_path(ingredient), data: { turbo_method: :delete, turbo_confirm: "Delete #{ingredient.name}?" } %>
+            <% end %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

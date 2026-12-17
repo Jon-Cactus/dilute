@@ -1,0 +1,34 @@
+<% content_for :title, @version.full_name %>
+<% content_for :head do %>
+  <%# Always load this page again, so it never shows numbers from before the last change %>
+  <meta name="turbo-cache-control" content="no-cache">
+  <meta name="turbo-prefetch" content="false">
+<% end %>
+
+<div data-controller="formula" data-formula-sort-url-value="<%= sort_formula_items_path(@version) %>">
+  <%= render "versions/header", version: @version, folders: @folders %>
+
+  <div data-formula-target="warnings">
+    <%= render "versions/ifra_warnings", version: @version %>
+  </div>
+
+  <%= render "versions/sheet", version: @version %>
+</div>
+
+<p class="small text-secondary mt-3">
+  <% if @version.perfume %>
+    Each material is added up in the whole formula, accords included, and compared with the IFRA limit for fine fragrance (category 4, <%= Ingredient::IFRA_AMENDMENT %>).
+    Restricted materials found naturally inside oils and absolutes, like the citral in lemon oil, aren't counted.
+  <% else %>
+    The IFRA limits (category 4, <%= Ingredient::IFRA_AMENDMENT %>) are for the finished perfume, so they're checked once this accord is in one.
+  <% end %>
+</p>
+
+<%# The suggestions for the ingredient fields. Other names can be typed too. %>
+<datalist id="ingredient-names">
+  <% @ingredient_names.each do |name| %>
+    <option value="<%= name %>"></option>
+  <% end %>
+</datalist>
+
+<%= render "versions/tabs", version: @version %>

@@ -1,2 +1,40 @@
-<h1>Pages#home</h1>
-<p>Find me in app/views/pages/home.html.erb</p>
+<div class="home row align-items-center g-5">
+  <div class="col-12 col-lg-6">
+    <h1>Perfume formulas, worked out as you weigh</h1>
+    <p class="text-secondary my-4">
+      Enter each material, its dilution and the grams you added. Dilute works out raw weights, percentages and the
+      final concentration, and checks them against IFRA limits.
+    </p>
+    <%= link_to "Sign up", new_user_registration_path, class: "btn btn-primary btn-lg" %>
+    <%= link_to "Log in", new_user_session_path, class: "btn btn-outline-secondary btn-lg" %>
+  </div>
+
+  <div class="col-12 col-lg-6">
+    <table class="home-table">
+      <tr>
+        <th>Base notes</th>
+        <th>Dilution</th>
+        <th>Grams</th>
+        <th>In concentrate</th>
+      </tr>
+      <tr>
+        <td>Labdanum</td>
+        <td>1 / 99</td>
+        <td>0.250</td>
+        <td>20.16%</td>
+      </tr>
+      <tr>
+        <td>Ethylene Brassylate</td>
+        <td>10 / 90</td>
+        <td>0.041</td>
+        <td>33.06%</td>
+      </tr>
+      <tr>
+        <td>Helvetolide</td>
+        <td>10 / 90</td>
+        <td>0.058</td>
+        <td>46.77%</td>
+      </tr>
+    </table>
+  </div>
+</div>

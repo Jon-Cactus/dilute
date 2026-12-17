@@ -1,0 +1,26 @@
+<h3><%= version.full_name %></h3>
+<p><%= percent(version.concentration) %> material, <%= grams(version.total_weight) %> g made</p>
+
+<table>
+  <tr>
+    <th>Ingredient</th>
+    <th>Dilution</th>
+    <th>Grams</th>
+    <th>Raw in accord</th>
+    <th>Raw in concentrate</th>
+    <th>In total accord</th>
+  </tr>
+  <% version.items_in("materials").each do |item| %>
+    <% if item.ingredient %>
+      <% cells = calculated_cells(version, [item]) %>
+      <tr>
+        <td><%= item.name %></td>
+        <td><%= dilution_field(item) %> / <%= alcohol_field(item) %></td>
+        <td><%= cells[:weight] %></td>
+        <td><%= cells[:raw_in_finished] %></td>
+        <td><%= cells[:raw_in_concentrate] %></td>
+        <td><%= cells[:in_total] %></td>
+      </tr>
+    <% end %>
+  <% end %>
+</table>

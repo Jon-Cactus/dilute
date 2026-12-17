@@ -1,0 +1,16 @@
+<tr>
+  <td>
+    <%= link_to perfume.name, perfume_path(perfume) %>
+    <p class="small text-secondary m-0"><%= truncate(version.description, length: 110) %></p>
+  </td>
+  <td><%= version.name %></td>
+  <td>
+    <%# Choosing a folder submits the form %>
+    <%= simple_form_for perfume do |f| %>
+      <%= f.collection_select :folder_id, folders, :id, :name, { include_blank: "No folder" }, id: nil, autocomplete: "off", aria: { label: "Folder" }, class: "form-select form-select-sm", onchange: "this.form.requestSubmit()" %>
+    <% end %>
+  </td>
+  <td class="text-end"><%= percent(version.concentration) %></td>
+  <td class="text-end"><%= grams(version.total_weight) %> g</td>
+  <td><%= version.formulated_on&.strftime("%b %-d, %Y") %></td>
+</tr>

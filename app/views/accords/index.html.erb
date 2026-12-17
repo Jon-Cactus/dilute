@@ -1,0 +1,40 @@
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+  <h1>Accords</h1>
+  <%= link_to "New accord", accords_path, data: { turbo_method: :post }, class: "btn btn-primary" %>
+</div>
+
+<% if @accords.any? %>
+  <div class="table-responsive panel">
+    <table class="table align-middle">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Latest version</th>
+          <th>Ingredients</th>
+          <th class="text-end">Dilution</th>
+          <th class="text-end">Weight</th>
+          <th>Used in</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @accords.each do |accord| %>
+          <% version = accord.latest_version %>
+          <tr>
+            <td><%= link_to accord.name, accord_path(accord) %></td>
+            <td><%= version.name %></td>
+            <td class="small text-secondary"><%= version.items_in("materials").map { |item| item.name }.compact.to_sentence %></td>
+            <td class="text-end"><%= percent(version.concentration) %></td>
+            <td class="text-end"><%= grams(version.total_weight) %> g</td>
+            <td class="small">
+              <% accord.perfumes.each do |perfume| %>
+                <%= link_to perfume.name, perfume_path(perfume), class: "d-block" %>
+              <% end %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+<% else %>
+  <p class="panel p-5 text-center text-secondary">No accords yet. Create one here and you can add it to any perfume as a single row.</p>
+<% end %>

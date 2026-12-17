@@ -1,0 +1,11 @@
+<% if version.ingredients_over_limit.any? %>
+  <div class="ifra-warning">
+    <strong class="text-warning">Over the IFRA limit</strong>
+    <ul class="m-0">
+      <% version.ingredients_over_limit.each do |ingredient| %>
+        <% percentage = version.percentage_of_total(version.raw_weight_of(ingredient)) %>
+        <li><%= ingredient.limit_name %>: <%= without_zeros(percentage, 3) %>% in the finished perfume, limit <%= ifra_limit(ingredient) %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>

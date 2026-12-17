@@ -1,0 +1,306 @@
+// ----- The details and the totals above the sheet -----
+
+.sheet-details {
+  flex: 1;
+  min-width: 300px;
+  color: $light-steel;
+  font-size: 14px;
+}
+
+// The two forms look like one line of fields
+.sheet-details form {
+  display: inline;
+}
+
+.sheet-details label {
+  margin: 0 16px 8px 0;
+}
+
+.sheet-details .form-control,
+.sheet-details .form-select {
+  display: inline-block;
+  width: auto;
+  margin-left: 4px;
+}
+
+.sheet-details .version-name {
+  width: 90px;
+}
+
+.sheet-details .sheet-name {
+  display: block;
+  width: 100%;
+  margin-bottom: 8px;
+  padding: 0;
+  color: $light;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid transparent;
+  font-family: $headers-font;
+  font-size: 32px;
+  font-weight: 600;
+}
+
+.sheet-details .sheet-name:hover,
+.sheet-details .sheet-name:focus {
+  border-color: $aqua;
+  outline: none;
+}
+
+.sheet-totals {
+  display: flex;
+  align-self: flex-start;
+}
+
+.sheet-totals div {
+  padding: 12px 20px;
+}
+
+.sheet-totals div + div {
+  border-left: 1px solid rgba($steel, 0.35);
+}
+
+.sheet-totals p {
+  margin: 0;
+  color: $light-steel;
+  font-size: 14px;
+}
+
+.sheet-totals strong {
+  font-size: 24px;
+  font-weight: 500;
+}
+
+.ifra-warning {
+  margin-bottom: 16px;
+  padding: 12px 20px;
+  background: rgba($orange, 0.1);
+  border: 1px solid $orange;
+  border-radius: 8px;
+}
+
+// ----- The table -----
+
+.sheet {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums; // all the digits have the same width
+}
+
+.sheet th,
+.sheet td {
+  height: 38px;
+  padding: 0 10px;
+  text-align: right;
+}
+
+// The titles of the columns stay on the screen when you scroll
+.sheet thead {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+}
+
+.sheet thead th {
+  padding-bottom: 8px;
+  background: $navy;
+  color: $light-steel;
+  font-size: 13px;
+  font-weight: normal;
+  vertical-align: bottom;
+}
+
+.sheet thead tr:first-child th {
+  color: $light;
+  text-align: center;
+}
+
+.sheet thead tr:last-child th {
+  border-bottom: 1px solid $steel;
+}
+
+// The widths of the columns. The name takes the space that is left.
+.sheet .col-icon {
+  width: 36px;
+}
+
+.sheet .col-mixed {
+  width: 58px;
+}
+
+.sheet .col-dilution {
+  width: 75px;
+}
+
+.sheet .col-number {
+  width: 88px;
+}
+
+.sheet .col-percent {
+  width: 98px;
+}
+
+.sheet .col-comment {
+  width: 240px;
+}
+
+.section-title th,
+.section-title td {
+  background: $teal;
+  font-weight: 500;
+}
+
+.section-title th {
+  font-family: $headers-font;
+  font-size: 18px;
+}
+
+.sheet .section-title th {
+  text-align: left;
+}
+
+.sheet .section-add td {
+  height: 48px;
+  text-align: left;
+}
+
+.section-add .btn,
+.version-tabs .btn:not(.btn-outline-secondary) {
+  color: $aqua;
+}
+
+// ----- The rows -----
+
+.formula-item > td {
+  border-bottom: 1px solid rgba($steel, 0.35);
+}
+
+// The row turns green when its ingredient is mixed in
+.formula-item:has(.form-check-input:checked) {
+  background: rgba($green, 0.12);
+}
+
+.formula-item.dragging {
+  background: $teal;
+}
+
+.formula-item .form-check-input {
+  margin: 0;
+  font-size: 18px;
+  vertical-align: middle;
+}
+
+.row-handle {
+  color: $steel;
+  cursor: grab;
+}
+
+.row-remove {
+  background: none;
+  border: none;
+  color: $steel;
+}
+
+.row-remove:hover {
+  color: $red;
+}
+
+// The cells you can type in are lighter than the calculated ones
+.sheet .cell-input {
+  position: relative;
+  padding: 1px;
+}
+
+.cell-input input,
+.cell-input select {
+  width: 100%;
+  height: 36px;
+  padding: 0 8px;
+  color: $light;
+  background: rgba($steel, 0.2);
+  border: 1px solid transparent;
+  border-radius: 4px;
+  text-align: right;
+}
+
+.cell-input input:hover,
+.cell-input select:hover {
+  background: rgba($steel, 0.35);
+}
+
+.cell-input input:focus,
+.cell-input select:focus {
+  border-color: $aqua;
+  outline: none;
+}
+
+.cell-input option {
+  background: $navy;
+}
+
+.cell-input .is-invalid {
+  border-color: $red;
+}
+
+.cell-name input,
+.cell-name select,
+.cell-comment input {
+  text-align: left;
+}
+
+.cell-limit {
+  color: $light-steel;
+}
+
+.over-limit {
+  color: $orange;
+  font-weight: bold;
+}
+
+// ----- Small screens: the table scrolls sideways, and the names stay on the screen -----
+
+@media (max-width: 1240px) {
+  .sheet-container {
+    overflow-x: auto;
+  }
+
+  .sheet {
+    width: 1200px;
+  }
+
+  .sheet .col-name {
+    width: 210px;
+  }
+
+  .sheet .cell-name {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: $navy;
+  }
+
+  .sheet .cell-name:hover {
+    z-index: 2;
+  }
+
+  .section-title span,
+  .section-add .btn {
+    position: sticky;
+    left: 10px;
+  }
+}
+
+@media (max-width: 768px) {
+  .sheet-totals {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .sheet-totals div + div {
+    border-left: none;
+    border-top: 1px solid rgba($steel, 0.35);
+  }
+}

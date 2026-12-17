@@ -1,16 +1,25 @@
 Rails.application.routes.draw do
   devise_for :users
+
+  # Logged in users see their perfumes, visitors see the home page
+  authenticated :user do
+    root to: "perfumes#index", as: :authenticated_root
+  end
   root to: "pages#home"
-  # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
-  # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
-  # Can be used by load balancers and uptime monitors to verify that the app is live.
+  resources :folders, only: [:create, :update, :destroy]
+  resources :perfumes, only: [:index, :show, :create, :update, :destroy]
+  resources :accords, only: [:index, :show, :create, :update, :destroy]
+  resources :ingredients, only: [:index, :new, :create, :edit, :update, :destroy]
+
+  resources :versions, only: [:show, :update, :destroy] do
+    resources :formula_items, only: [:create]
+  end
+  post "versions/:id/copy", to: "versions#copy", as: :copy_version
+  get "versions/:id/summary", to: "versions#summary", as: :summary_version
+  patch "versions/:version_id/formula_items/sort", to: "formula_items#sort", as: :sort_formula_items
+
+  resources :formula_items, only: [:update, :destroy]
+
   get "up" => "rails/health#show", as: :rails_health_check
-
-  # Render dynamic PWA files from app/views/pwa/* (remember to link manifest in application.html.erb)
-  # get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
-  # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
-
-  # Defines the root path route ("/")
-  # root "posts#index"
 end

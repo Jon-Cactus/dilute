@@ -1,10 +1,15 @@
-// Define variables for your color scheme
+// The five colors of the app
+$aqua: #75dddd;
+$steel: #508991;
+$navy: #172a3a;
+$teal: #004346;
+$green: #09bc8a;
 
-// For example:
-$red: #FD1015;
-$blue: #0D6EFD;
-$yellow: #FFC65A;
-$orange: #E67E22;
-$green: #1EDD88;
-$gray: #0E0000;
-$light-gray: #F4F4F4;
+// The page is darker than the panels, and the texts are light versions of the aqua
+$night: #101f2c;
+$light: #e4f1f1;
+$light-steel: #a9c8cc;
+
+// Only for warnings and errors
+$orange: #ffc074;
+$red: #ff8f80;

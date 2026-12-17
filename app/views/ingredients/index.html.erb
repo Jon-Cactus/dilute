@@ -1,0 +1,21 @@
+<div data-controller="filter">
+  <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+    <h1 class="me-auto">Ingredients</h1>
+    <div>
+      <input type="search" class="form-control" placeholder="Find an ingredient" aria-label="Find an ingredient" data-filter-target="input" data-action="input->filter#filter">
+    </div>
+    <%= link_to "New ingredient", new_ingredient_path, class: "btn btn-primary" %>
+  </div>
+  <p class="text-secondary">
+    Anything new you type in a formula is added to your ingredients. The limits are for fine fragrance (category 4), IFRA <%= Ingredient::IFRA_AMENDMENT %>.
+    A dash means that we don't have a limit for it, not that it's unrestricted.
+  </p>
+
+  <% if @my_ingredients.any? %>
+    <h2>Yours</h2>
+    <%= render "ingredients/table", ingredients: @my_ingredients %>
+  <% end %>
+
+  <h2>Shared catalogue</h2>
+  <%= render "ingredients/table", ingredients: @catalogue %>
+</div>

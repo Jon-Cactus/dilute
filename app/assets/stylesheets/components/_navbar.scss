@@ -1,12 +1,26 @@
-.navbar-lewagon {
-  justify-content: space-between;
-  background: white;
+.navbar-dilute {
+  background: $navy;
+  border-bottom: 1px solid rgba($steel, 0.35);
+  padding: 8px 12px;
 }
 
-.navbar-lewagon .navbar-collapse {
-  flex-grow: 0;
+.navbar-dilute .navbar-brand {
+  color: $aqua;
+  font-family: $headers-font;
+  font-size: 22px;
+  font-weight: 600;
 }
 
-.navbar-lewagon .navbar-brand img {
-  width: 40px;
+.navbar-dilute .nav-link {
+  color: $light-steel;
+  border-bottom: 2px solid transparent;
+}
+
+.navbar-dilute .nav-link:hover {
+  color: $light;
+}
+
+.navbar-dilute .nav-link.active {
+  color: $light;
+  border-color: $green;
 }

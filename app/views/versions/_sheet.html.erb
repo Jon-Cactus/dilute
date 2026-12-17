@@ -1,0 +1,83 @@
+<div class="sheet-container panel">
+  <table class="sheet">
+    <colgroup>
+      <col class="col-icon">
+      <col class="col-mixed">
+      <col class="col-name">
+      <col class="col-dilution">
+      <col class="col-dilution">
+      <col class="col-number">
+      <col class="col-number">
+      <col class="col-number">
+      <col class="col-percent">
+      <col class="col-percent">
+      <col class="col-percent">
+      <col class="col-number">
+      <col class="col-comment">
+      <col class="col-icon">
+    </colgroup>
+    <thead>
+      <tr>
+        <th colspan="3"></th>
+        <th colspan="2">Dilution %</th>
+        <th>Amount</th>
+        <th colspan="2">Weight (g)</th>
+        <th colspan="3">Percentages</th>
+        <th>IFRA</th>
+        <th colspan="2"></th>
+      </tr>
+      <tr>
+        <th></th>
+        <th>Mixed</th>
+        <th class="text-start">Name</th>
+        <th>Material</th>
+        <th>Alcohol</th>
+        <th>Grams added</th>
+        <th>Raw material</th>
+        <th>With dilution</th>
+        <th>Raw in finished <%= version.kind %></th>
+        <th>Raw in concentrate</th>
+        <th>In total <%= version.kind %></th>
+        <th>Max allowed</th>
+        <th class="text-start">Comments</th>
+        <th></th>
+      </tr>
+    </thead>
+
+    <% version.sections.each do |section, title| %>
+      <% items = version.items_in(section) %>
+      <% cells = calculated_cells(version, items) %>
+      <% group = section == "accords" ? "accord" : "ingredient" %>
+
+      <tbody>
+        <tr class="section-title" id="totals-<%= section %>">
+          <th colspan="5"><span><%= title %></span></th>
+          <td data-cell="weight"><%= cells[:weight] %></td>
+          <td data-cell="raw_weight"><%= cells[:raw_weight] %></td>
+          <td data-cell="weight"><%= cells[:weight] %></td>
+          <td data-cell="raw_in_finished"><%= cells[:raw_in_finished] %></td>
+          <td data-cell="raw_in_concentrate"><%= cells[:raw_in_concentrate] %></td>
+          <td data-cell="in_total"><%= cells[:in_total] %></td>
+          <td colspan="3"></td>
+        </tr>
+      </tbody>
+
+      <%# The rows can be dragged between sections of the same group %>
+      <tbody id="section-<%= section %>" data-formula-target="section" data-section="<%= section %>" data-group="<%= group %>">
+        <% items.each do |item| %>
+          <%= render "formula_items/formula_item", formula_item: item, autofocus: false %>
+        <% end %>
+      </tbody>
+
+      <tbody>
+        <tr class="section-add">
+          <td colspan="14">
+            <%= link_to version_formula_items_path(version, section: section), data: { turbo_method: :post }, class: "btn btn-sm" do %>
+              <i class="fa-solid fa-plus"></i> Add <%= group %>
+            <% end %>
+          </td>
+        </tr>
+      </tbody>
+    <% end %>
+  </table>
+</div>

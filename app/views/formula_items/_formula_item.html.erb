@@ -1,0 +1,46 @@
+<% cells = calculated_cells(formula_item.version, [formula_item]) %>
+
+<tr class="formula-item" id="formula-item-<%= formula_item.id %>" data-id="<%= formula_item.id %>" data-url="<%= formula_item_path(formula_item) %>">
+  <td class="row-handle" title="Drag to move"><i class="fa-solid fa-grip-vertical"></i></td>
+
+  <td class="text-center">
+    <%= check_box_tag "formula_item[mixed]", true, formula_item.mixed, id: nil, class: "form-check-input", autocomplete: "off", aria: { label: "Mixed" }, data: { action: "change->formula#updateItem" } %>
+  </td>
+
+  <% if formula_item.accord_row? %>
+    <td class="cell-input cell-name" data-controller="accord-card" data-action="mouseenter->accord-card#load change->accord-card#load">
+      <%= select_tag "formula_item[accord_version_id]", options_for_select(accord_options, formula_item.accord_version_id), include_blank: "Choose an accord", id: nil, autofocus: autofocus, autocomplete: "off", aria: { label: "Accord" }, data: { action: "change->formula#updateItem", accord_card_target: "select" } %>
+      <div class="accord-card" data-accord-card-target="card"></div>
+    </td>
+  <% else %>
+    <td class="cell-input cell-name">
+      <%= text_field_tag "formula_item[ingredient_name]", formula_item.name, id: nil, list: "ingredient-names", maxlength: 120, autofocus: autofocus, autocomplete: "off", aria: { label: "Ingredient" }, data: { action: "change->formula#updateItem" } %>
+    </td>
+  <% end %>
+
+  <td class="cell-input">
+    <%= text_field_tag "formula_item[dilution]", dilution_field(formula_item), id: nil, inputmode: "decimal", autocomplete: "off", aria: { label: "Material %" }, data: { action: "change->formula#updateItem keydown.enter->formula#goDown" } %>
+  </td>
+  <td class="cell-input">
+    <%= text_field_tag "formula_item[alcohol]", alcohol_field(formula_item), id: nil, inputmode: "decimal", autocomplete: "off", aria: { label: "Alcohol %" }, data: { action: "change->formula#updateItem keydown.enter->formula#goDown" } %>
+  </td>
+  <td class="cell-input">
+    <%= text_field_tag "formula_item[weight]", without_zeros(formula_item.weight), id: nil, inputmode: "decimal", autocomplete: "off", aria: { label: "Grams added" }, data: { action: "change->formula#updateItem keydown.enter->formula#goDown" } %>
+  </td>
+
+  <td data-cell="raw_weight"><%= cells[:raw_weight] %></td>
+  <td data-cell="weight"><%= cells[:weight] %></td>
+  <td data-cell="raw_in_finished"><%= cells[:raw_in_finished] %></td>
+  <td data-cell="raw_in_concentrate"><%= cells[:raw_in_concentrate] %></td>
+  <td data-cell="in_total"><%= cells[:in_total] %></td>
+  <td class="cell-limit <%= 'over-limit' if formula_item.over_limit? %>" title="<%= formula_item.ingredient&.ifra_note %>"><%= max_allowed(formula_item) %></td>
+
+  <td class="cell-input cell-comment">
+    <%= text_field_tag "formula_item[comment]", formula_item.comment, id: nil, maxlength: 250, autocomplete: "off", aria: { label: "Comment" }, data: { action: "change->formula#updateItem keydown.enter->formula#goDown" } %>
+  </td>
+  <td>
+    <button type="button" class="row-remove" title="Remove row" aria-label="Remove row" data-action="click->formula#removeItem">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+  </td>
+</tr>

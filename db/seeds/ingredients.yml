@@ -1,0 +1,171 @@
+# The shared ingredient catalogue. Loaded by db/seeds.rb, which can be re-run safely after editing.
+#
+# limit: IFRA maximum (%) in the finished product for category 4, fine fragrance. Taken December 2026 from
+#        search excerpts of the individual IFRA Standard sheets (https://ifrafragrance.org/standards-library)
+#        unless a comment says otherwise. The PDFs themselves couldn't be opened, so check a figure there before
+#        relying on it. The 51st Amendment was in force; sheets dated 2020 were carried into it.
+#        The 52nd Amendment is expected in January 2027, so these need reviewing then.
+# group: ingredients that share one limit, added together.
+# note:  shown next to the limit. A note without a limit means "a standard exists, look it up".
+# dilution: filled in when the ingredient is picked. 0 marks a solvent.
+
+solvents:
+  - { name: Ethanol (perfumer's alcohol), dilution: 0 }
+  - { name: Dipropylene glycol (DPG), dilution: 0 }
+  - { name: Isopropyl myristate (IPM), dilution: 0 }
+  - { name: Triethyl citrate (TEC), dilution: 0 }
+  - { name: Distilled water, dilution: 0 }
+
+restricted:
+  - { name: Alpha-amyl cinnamaldehyde, limit: 7.0 }
+  - { name: Anisyl alcohol, limit: 0.21 }
+  - { name: Benzyl alcohol, limit: 2.5 }
+  - { name: Benzyl benzoate, limit: 4.8 }
+  - { name: Benzyl salicylate, limit: 7.3 }
+  # Category 4 figure from PerfumersWorld's IFRA table (leave-on products).
+  - { name: Bergamot oil, limit: 0.4, note: "Expressed oil, phototoxic. Counts together with other furocoumarin-containing oils. Bergapten-free oil is not limited this way." }
+  - { name: Cinnamic alcohol, limit: 1.2 }
+  - { name: Cinnamic aldehyde, limit: 0.25 }
+  - { name: Citral, limit: 0.6 }
+  - { name: Citronellol, limit: 12 }
+  - { name: Coumarin, limit: 1.5 }
+  # 2023 sheet; category 4 figure from The Good Scents Company.
+  - { name: Eugenol, limit: 2.5 }
+  - { name: Farnesol, limit: 1.2 }
+  - { name: Geraniol, limit: 4.7 }
+  - { name: Helional, limit: 2.6 }
+  - { name: Hexyl cinnamaldehyde, limit: 9.9 }
+  - { name: Hexyl salicylate, limit: 6.5 }
+  - { name: Hydroxycitronellal, limit: 2.1 }
+  - { name: Iso E Super, limit: 20 }
+  - { name: Isoeugenol, limit: 0.11 }
+  - { name: Jasmine absolute (grandiflorum), limit: 0.6 }
+  - { name: Jasmine absolute (sambac), limit: 3.8 }
+  # Category 4 figure from The Good Scents Company.
+  - { name: Lemon oil, limit: 2.0, note: "Cold-pressed oil, phototoxic. Counts together with other furocoumarin-containing oils. Distilled oil is not limited this way." }
+  - { name: Opoponax, limit: 0.43 }
+  - { name: Peru balsam oil, limit: 0.41, note: "Extracts and distillates only. The crude balsam is prohibited." }
+  - { name: Phenylacetaldehyde, limit: 0.25 }
+  - { name: Styrax, limit: 0.64, note: "Extracts and distillates only. The crude gum is prohibited." }
+  - { name: Triplal, limit: 2.5 }
+  # Category 4 figure from The Good Scents Company.
+  - { name: Vetiveryl acetate, limit: 0.9 }
+  - { name: Ylang ylang oil, limit: 0.73 }
+  - { name: Oakmoss, limit: 0.1, group: Oakmoss and treemoss, note: "Oakmoss and treemoss share this limit." }
+  - { name: Treemoss, limit: 0.1, group: Oakmoss and treemoss, note: "Oakmoss and treemoss share this limit." }
+  - { name: Alpha-damascone, limit: 0.043, group: Rose ketones, note: "All rose ketones share this limit." }
+  - { name: Beta-damascone, limit: 0.043, group: Rose ketones, note: "All rose ketones share this limit." }
+  - { name: Damascenone, limit: 0.043, group: Rose ketones, note: "All rose ketones share this limit." }
+  - { name: Delta-damascone, limit: 0.043, group: Rose ketones, note: "All rose ketones share this limit." }
+  - { name: Alpha-isomethyl ionone, limit: 30, group: Methyl ionones, note: "All methyl ionone isomers share this limit." }
+  - { name: Methyl ionone gamma, limit: 30, group: Methyl ionones, note: "All methyl ionone isomers share this limit." }
+
+look_up:
+  - { name: Citronellyl acetate, note: "Restricted by IFRA. Check the standard for the current limit." }
+  - { name: Cyclamen aldehyde, note: "Restricted by IFRA. Check the standard for the current limit." }
+  - { name: Grapefruit oil, note: "Expressed oil is phototoxic and restricted by IFRA. Check the standard for the current limit." }
+  - { name: Lime oil, note: "Expressed oil is phototoxic and restricted by IFRA. Check the standard for the current limit." }
+
+# No limit on record here. That is not the same as confirmed unrestricted.
+other:
+  # Woods and ambers
+  - { name: Ambermax }
+  - { name: Amber Xtreme }
+  - { name: Ambranum }
+  - { name: Ambrocenide }
+  - { name: Ambroxan }
+  - { name: Atlas cedarwood oil }
+  - { name: Bacdanol }
+  - { name: Cashmeran }
+  - { name: Cedramber }
+  - { name: Cetalox }
+  - { name: Clearwood }
+  - { name: Clearwood Prisma }
+  - { name: Ebanol }
+  - { name: Guaiacwood oil }
+  - { name: Javanol }
+  - { name: Norlimbanol }
+  - { name: Patchouli }
+  - { name: Polysantol }
+  - { name: Sandalore }
+  - { name: Sandalwood oil }
+  - { name: Vertofix }
+  - { name: Vetiver oil }
+  - { name: Virginia cedarwood oil }
+  # Resins, balsams and sweet notes
+  - { name: Benzoin resinoid }
+  - { name: Ethyl maltol }
+  - { name: Ethyl vanillin }
+  - { name: Frankincense oil }
+  - { name: Labdanum }
+  - { name: Maltol }
+  - { name: Myrrh resinoid }
+  - { name: Tonka bean absolute }
+  - { name: Vanilla absolute }
+  - { name: Vanillin }
+  - { name: Zingerone }
+  # Musks
+  - { name: Ambrettolide }
+  - { name: Ethylene Brassylate }
+  - { name: Exaltolide }
+  - { name: Galaxolide }
+  - { name: Habanolide }
+  - { name: Helvetolide }
+  - { name: Muscenone }
+  - { name: Romandolide }
+  - { name: Tonalide }
+  # Florals
+  - { name: Benzyl acetate }
+  - { name: Beta-ionone }
+  - { name: Florol }
+  - { name: Geranium oil }
+  - { name: Hedione }
+  - { name: Hedione HC }
+  - { name: Hexyl Benzoate }
+  - { name: Indole }
+  - { name: Linalool }
+  - { name: Linalyl acetate }
+  - { name: Neroli oil }
+  - { name: Nerolidol }
+  - { name: Orange blossom absolute }
+  - { name: Orris butter }
+  - { name: Phenethyl alcohol }
+  - { name: Rose absolute }
+  - { name: Rose oxide }
+  - { name: Rose otto }
+  - { name: Terpineol }
+  # Fruits, greens and waters
+  - { name: Aldehyde C-14 (gamma-undecalactone) }
+  - { name: Aldehyde C-18 (gamma-nonalactone) }
+  - { name: Calone }
+  - { name: Cis-3-hexenol }
+  - { name: Cis-3-hexenyl acetate }
+  - { name: Floralozone }
+  - { name: Galbanum oil }
+  - { name: Gamma-decalactone }
+  - { name: Raspberry ketone }
+  - { name: Stemone }
+  - { name: Violet leaf absolute }
+  # Citrus, herbs, spices and aldehydes
+  - { name: Aldehyde C-10 (decanal) }
+  - { name: Aldehyde C-11 (undecylenic) }
+  - { name: Aldehyde C-12 MNA }
+  - { name: Black pepper oil }
+  - { name: Cardamom oil }
+  - { name: Clary sage oil }
+  - { name: Dihydromyrcenol }
+  - { name: Elemi oil }
+  - { name: Ginger oil }
+  - { name: Juniper berry oil }
+  - { name: Lavender oil }
+  - { name: Limonene }
+  - { name: Mandarin oil }
+  - { name: Nutmeg oil }
+  - { name: Petitgrain oil }
+  - { name: Pink Pepper }
+  - { name: Sweet orange oil }
+  # Moss, leather and animalic
+  - { name: Castoreum (synthetic) }
+  - { name: Civetone }
+  - { name: Evernyl }
+  - { name: Isobutyl quinoline }

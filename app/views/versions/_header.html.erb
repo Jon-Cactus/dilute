@@ -1,0 +1,62 @@
+<div class="d-flex flex-wrap justify-content-between gap-3 mb-3">
+  <div class="sheet-details">
+    <%= simple_form_for version.parent, html: { data: { controller: "autosave" } } do |f| %>
+      <%= f.text_field :name, id: "sheet-name", required: true, maxlength: 120, autocomplete: "off", aria: { label: "Name" }, class: "sheet-name", data: { action: "change->autosave#save" } %>
+      <% if version.perfume %>
+        <label>
+          Folder
+          <%= f.collection_select :folder_id, folders, :id, :name, { include_blank: "No folder" }, autocomplete: "off", class: "form-select form-select-sm", data: { action: "change->autosave#save" } %>
+        </label>
+      <% end %>
+    <% end %>
+
+    <%= simple_form_for version, html: { data: { controller: "autosave" } } do |f| %>
+      <label>
+        Version
+        <%# This one submits the form, because the name of the tab changes too %>
+        <%= f.text_field :name, required: true, maxlength: 20, autocomplete: "off", class: "form-control form-control-sm version-name", onchange: "this.form.requestSubmit()" %>
+      </label>
+      <label>
+        Date
+        <%= f.date_field :formulated_on, class: "form-control form-control-sm", data: { action: "change->autosave#save" } %>
+      </label>
+    <% end %>
+
+    <%= link_to "Delete #{version.kind}", version.parent, data: { turbo_method: :delete, turbo_confirm: "Delete #{version.parent.name} and all its versions?" }, class: "btn btn-sm btn-outline-secondary" %>
+    <span id="save-status" role="status"></span>
+  </div>
+
+  <div class="sheet-totals panel">
+    <div>
+      <p>Finished <%= version.kind %> weight</p>
+      <strong><span data-formula-target="totalWeight"><%= grams(version.total_weight) %></span> g</strong>
+    </div>
+    <div>
+      <p>Concentrate only</p>
+      <strong><span data-formula-target="concentrateWeight"><%= grams(version.concentrate_weight) %></span> g</strong>
+    </div>
+    <div>
+      <p><%= version.perfume ? "Final perfume concentration" : "Accord dilution" %></p>
+      <strong class="text-info" data-formula-target="concentration"><%= percent(version.concentration) %></strong>
+    </div>
+  </div>
+</div>
+
+<%= simple_form_for version, html: { id: "version-texts", class: "row g-3 mb-4", data: { controller: "autosave" } } do |f| %>
+  <% ["description", "notes", "result"].each do |field| %>
+    <div class="col-12 col-md-4">
+      <label for="<%= field %>" class="small text-secondary"><%= field.capitalize %></label>
+      <%= f.text_area field, id: field, rows: 3, class: "form-control", data: { action: "input->autosave#saveSoon change->autosave#save" } %>
+    </div>
+  <% end %>
+<% end %>
+
+<% if version.used_in.any? %>
+  <p class="small text-secondary">
+    Used in
+    <% version.used_in.each do |perfume_version| %>
+      <%= link_to perfume_version.full_name, version_path(perfume_version), class: "me-1" %>
+    <% end %>
+    – changes to this version also change those formulas. To keep them as they are, make a new version.
+  </p>
+<% end %>

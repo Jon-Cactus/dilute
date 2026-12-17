@@ -1,0 +1,15 @@
+<% versions = version.parent.versions.sort_by { |tab| tab.id } %>
+
+<div class="version-tabs">
+  <% versions.each do |tab| %>
+    <%= link_to tab.name, version_path(tab), class: "version-tab #{'active' if tab == version}" %>
+  <% end %>
+
+  <%= link_to copy_version_path(version), data: { turbo_method: :post }, class: "btn btn-sm" do %>
+    <i class="fa-solid fa-plus"></i> New version
+  <% end %>
+
+  <% if versions.count > 1 %>
+    <%= link_to "Delete #{version.name}", version_path(version), data: { turbo_method: :delete, turbo_confirm: "Delete #{version.full_name}?" }, class: "btn btn-sm btn-outline-secondary ms-auto" %>
+  <% end %>
+</div>

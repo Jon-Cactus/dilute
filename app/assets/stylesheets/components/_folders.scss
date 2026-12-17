@@ -1,0 +1,21 @@
+.folders a {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-radius: 6px;
+  color: $light;
+  text-decoration: none;
+}
+
+.folders a:hover {
+  background: $navy;
+}
+
+.folders .active {
+  background: $teal;
+  font-weight: bold;
+}
+
+.folders span {
+  color: $light-steel;
+}

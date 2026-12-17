@@ -1,0 +1,4 @@
+// Leaves room for the tabs at the bottom of the screen
+body:has(.version-tabs) {
+  padding-bottom: 64px;
+}

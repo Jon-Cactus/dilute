@@ -1,0 +1,56 @@
+<div class="row g-4">
+  <div class="col-12 col-lg-3 col-xl-2">
+    <div class="folders mb-3">
+      <%= link_to "All perfumes", perfumes_path, class: "#{'active' if params[:folder_id].blank?}" %>
+      <% @folders.each do |folder| %>
+        <%= link_to perfumes_path(folder_id: folder.id), class: "#{'active' if folder == @folder}" do %>
+          <%= folder.name %>
+          <span><%= folder.perfumes.size %></span>
+        <% end %>
+      <% end %>
+      <%= link_to "No folder", perfumes_path(folder_id: "none"), class: "#{'active' if params[:folder_id] == 'none'}" %>
+    </div>
+    <%= simple_form_for Folder.new, html: { class: "d-flex gap-2" } do |f| %>
+      <%= f.text_field :name, placeholder: "New folder", required: true, autocomplete: "off", aria: { label: "New folder" }, class: "form-control form-control-sm" %>
+      <%= f.submit "Add", class: "btn btn-sm btn-outline-secondary" %>
+    <% end %>
+  </div>
+
+  <div class="col-12 col-lg-9 col-xl-10">
+    <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+      <h1 class="me-auto"><%= @folder ? @folder.name : "Perfumes" %></h1>
+      <% if @folder %>
+        <%= simple_form_for @folder, html: { class: "d-flex gap-2" } do |f| %>
+          <%= f.text_field :name, id: "rename-folder", required: true, autocomplete: "off", aria: { label: "Folder name" }, class: "form-control form-control-sm" %>
+          <%= f.submit "Rename", class: "btn btn-sm btn-outline-secondary" %>
+        <% end %>
+        <%= link_to "Delete folder", folder_path(@folder), data: { turbo_method: :delete, turbo_confirm: "Delete this folder? Its perfumes will be kept." }, class: "btn btn-sm btn-outline-secondary" %>
+      <% end %>
+      <%= link_to "New perfume", perfumes_path(folder_id: params[:folder_id] == "none" ? nil : params[:folder_id]), data: { turbo_method: :post }, class: "btn btn-primary" %>
+    </div>
+
+    <% if @perfumes.any? %>
+      <div class="table-responsive panel">
+        <table class="table align-middle">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Latest version</th>
+              <th>Folder</th>
+              <th class="text-end">Concentration</th>
+              <th class="text-end">Weight</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @perfumes.each do |perfume| %>
+              <%= render "perfumes/perfume", perfume: perfume, version: perfume.latest_version, folders: @folders %>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    <% else %>
+      <p class="panel p-5 text-center text-secondary">Nothing here yet. Start a perfume and its sheet opens, ready to fill in.</p>
+    <% end %>
+  </div>
+</div>

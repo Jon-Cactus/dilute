@@ -1,0 +1,3 @@
+<%= turbo_stream.append "section-#{@formula_item.section}" do %>
+  <%= render "formula_items/formula_item", formula_item: @formula_item, autofocus: true %>
+<% end %>

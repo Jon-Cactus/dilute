@@ -1,0 +1,8 @@
+<%= simple_form_for ingredient do |f| %>
+  <%= f.input :name %>
+  <%= f.input :ifra_limit, label: "IFRA maximum (%)", input_html: { step: "any" }, hint: "The most allowed in a finished fine fragrance (category 4). Leave it blank if you don't know it." %>
+  <%= f.input :ifra_note, label: "IFRA note", hint: "Shown when you hover over the limit in a formula." %>
+  <%= f.input :default_dilution, label: "Usual dilution (% of material)", input_html: { step: "any" }, hint: "Filled in when you choose this ingredient. Use 0 for a solvent." %>
+  <%= f.submit "Save", class: "btn btn-primary" %>
+  <%= link_to "Cancel", ingredients_path, class: "btn btn-outline-secondary" %>
+<% end %>

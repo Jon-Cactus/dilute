@@ -1,0 +1,29 @@
+.panel {
+  background: $navy;
+  border: 1px solid rgba($steel, 0.35);
+  border-radius: 8px;
+}
+
+.panel > .table {
+  margin: 0;
+}
+
+.panel > .table th {
+  color: $light-steel;
+  font-size: 14px;
+  font-weight: normal;
+  white-space: nowrap;
+}
+
+.panel > .table th,
+.panel > .table td {
+  padding: 8px 16px;
+}
+
+.panel > .table tr:last-child td {
+  border-bottom: none;
+}
+
+.panel > .table .form-select {
+  min-width: 140px;
+}

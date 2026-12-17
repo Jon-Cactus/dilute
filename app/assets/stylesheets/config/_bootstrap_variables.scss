@@ -1,28 +1,39 @@
 // This is where you override default Bootstrap variables
-// 1. Find all Bootstrap variables that you can override at the end of each component's documentation under the `Sass variables` anchor
-// e.g. here are the ones you can override for the navbar https://getbootstrap.com/docs/5.3/components/navbar/#sass-variables
-// 2. These variables are defined with default value (see https://robots.thoughtbot.com/sass-default)
-// 3. You can override them below!
+// The app is always in dark mode (data-bs-theme="dark" in the layout), so many of them end with -dark
 
 // General style
 $font-family-sans-serif: $body-font;
-$headings-font-family:   $headers-font;
-$body-bg:                $light-gray;
-$font-size-base:         1rem;
+$headings-font-family: $headers-font;
+$headings-font-weight: 600;
+$h1-font-size: 28px;
+$h2-font-size: 20px;
 
 // Colors
-$body-color: $gray;
-$primary:    $blue;
-$success:    $green;
-$info:       $yellow;
-$danger:     $red;
-$warning:    $orange;
+$primary: $green;
+$secondary: $light-steel;
+$info: $aqua;
+$warning: $orange;
+$danger: $red;
+$color-contrast-dark: $night;
 
-// Buttons & inputs' radius
-$border-radius-sm:            .0625rem;
-$border-radius:               .125rem;
-$border-radius-lg:            .25rem;
-$border-radius-xl:            .5rem;
-$border-radius-xxl:           1rem;
+$body-bg-dark: $night;
+$body-color-dark: $light;
+$body-secondary-color-dark: $light-steel;
+$border-color-dark: rgba($steel, 0.35);
+$link-color-dark: $aqua;
+$link-hover-color-dark: $light;
 
-// Override other variables below!
+// Forms
+$input-bg: rgba($steel, 0.2);
+$input-border-color: rgba($steel, 0.35);
+$input-focus-border-color: $aqua;
+$input-placeholder-color: $light-steel;
+$form-check-input-bg: transparent;
+$form-check-input-border: 1px solid $steel;
+$form-check-input-checked-color: $night;
+
+// Tables
+$table-bg: transparent;
+
+// Buttons
+$btn-font-weight: 500;

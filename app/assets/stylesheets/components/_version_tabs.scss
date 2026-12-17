@@ -1,0 +1,39 @@
+// The versions at the bottom of the screen, like the tabs of a spreadsheet
+.version-tabs {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  height: 48px;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  white-space: nowrap;
+  background: $navy;
+  border-top: 1px solid rgba($steel, 0.35);
+}
+
+.version-tab {
+  height: 48px;
+  padding: 0 18px;
+  line-height: 42px;
+  border-top: 3px solid transparent;
+  color: $light-steel;
+  text-decoration: none;
+}
+
+.version-tab:hover {
+  color: $light;
+  background: $teal;
+}
+
+.version-tab.active {
+  color: $light;
+  background: $teal;
+  border-color: $green;
+  font-weight: bold;
+}

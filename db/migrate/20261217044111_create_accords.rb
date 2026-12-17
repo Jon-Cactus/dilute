@@ -1,10 +1,12 @@
 class CreateAccords < ActiveRecord::Migration[8.1]
   def change
     create_table :accords do |t|
-      t.string :name
-      t.float :weight
-      t.float :dilution
-      t.references :formula, :user, foreign_key: true
+      t.references :user, null: false, foreign_key: true
+      t.string :name, null: false
+      t.date :formulated_on
+      t.text :description
+      t.text :notes
+      t.text :result
 
       t.timestamps
     end
