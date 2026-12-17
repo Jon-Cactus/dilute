@@ -59,17 +59,22 @@ class Version < ApplicationRecord
   end
 
   # Creates a new version with the same formula, ready for the next trial
+   # Creates a new version with the same formula, ready for the next trial
   def copy
     new_version = Version.new(name: next_name, formulated_on: Date.current, description: description, notes: notes)
     new_version.perfume = perfume
     new_version.accord = accord
-    new_version.save
 
-    formula_items.each do |item|
-      new_item = item.dup
-      new_item.version = new_version
-      new_item.mixed = false
-      new_item.save
+    # If one row can't be saved, nothing is saved
+    Version.transaction do
+      new_version.save!
+
+      formula_items.each do |item|
+        new_item = item.dup
+        new_item.version = new_version
+        new_item.mixed = false
+        new_item.save!
+      end
     end
 
     return new_version
