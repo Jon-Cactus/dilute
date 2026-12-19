@@ -67,6 +67,8 @@ class SheetTest < ApplicationSystemTestCase
     field(item, "accord_version_id").select("Rose V1")
     assert_saved
     assert_equal "15", field(item, "dilution").value
+    assert field(item, "dilution").readonly?
+    assert field(item, "alcohol").readonly?
 
     find(".navbar-brand").hover
     assert_no_text "Geraniol"

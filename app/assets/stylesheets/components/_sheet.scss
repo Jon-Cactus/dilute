@@ -245,6 +245,18 @@
   border-color: $red;
 }
 
+// The dilution of an accord row is calculated, so it looks like the other calculated cells
+.cell-input input[readonly] {
+  color: inherit;
+  background: transparent;
+  caret-color: transparent;
+  cursor: default;
+}
+
+.cell-input input[readonly]:focus {
+  border-color: transparent;
+}
+
 .cell-name input,
 .cell-name select,
 .cell-comment input {

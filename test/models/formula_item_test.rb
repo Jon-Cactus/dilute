@@ -33,6 +33,14 @@ class FormulaItemTest < ActiveSupport::TestCase
     assert item.update(weight: 0)
   end
 
+  test "the dilution of an accord row can't be typed" do
+    rose = create_accord(@user, "Rose")
+    item = add_accord(@garden, rose, 1)
+
+    assert_not item.update(dilution: 5)
+    assert_not item.update(alcohol: "95")
+  end
+
   test "can't use the accord of another user" do
     oud = create_accord(create_user("sam"), "Oud")
     item = FormulaItem.new(version: @garden, section: "accords", accord_version: oud)

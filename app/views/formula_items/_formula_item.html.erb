@@ -18,11 +18,12 @@
     </td>
   <% end %>
 
+  <%# An accord's dilution comes from its own formula, so it can only be read here %>
   <td class="cell-input">
-    <%= text_field_tag "formula_item[dilution]", dilution_field(formula_item), id: nil, inputmode: "decimal", autocomplete: "off", aria: { label: "Material %" }, data: { action: "change->formula#updateItem keydown.enter->formula#goDown" } %>
+    <%= text_field_tag "formula_item[dilution]", dilution_field(formula_item), id: nil, readonly: formula_item.accord_row?, inputmode: "decimal", autocomplete: "off", aria: { label: "Material %" }, data: { action: "change->formula#updateItem keydown.enter->formula#goDown" } %>
   </td>
   <td class="cell-input">
-    <%= text_field_tag "formula_item[alcohol]", alcohol_field(formula_item), id: nil, inputmode: "decimal", autocomplete: "off", aria: { label: "Alcohol %" }, data: { action: "change->formula#updateItem keydown.enter->formula#goDown" } %>
+    <%= text_field_tag "formula_item[alcohol]", alcohol_field(formula_item), id: nil, readonly: formula_item.accord_row?, inputmode: "decimal", autocomplete: "off", aria: { label: "Alcohol %" }, data: { action: "change->formula#updateItem keydown.enter->formula#goDown" } %>
   </td>
   <td class="cell-input">
     <%= text_field_tag "formula_item[weight]", without_zeros(formula_item.weight), id: nil, inputmode: "decimal", autocomplete: "off", aria: { label: "Grams added" }, data: { action: "change->formula#updateItem keydown.enter->formula#goDown" } %>

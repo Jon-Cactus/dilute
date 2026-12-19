@@ -13,6 +13,39 @@ left it (its "Left at" line), so they are listed even when nobody mentioned them
   sheets. Bergamot, lemon, eugenol and vetiveryl acetate come from other perfumery sites. Grapefruit, lime, cyclamen
   aldehyde and citronellyl acetate show "Check" because no figure could be confirmed.
 - **Ruby 3.3.5.** Brakeman reports a critical vulnerability (CVE-2026-132825) and says to upgrade to 3.3.14 or later.
+- **Hosting.** Jonathan wants a link to share. Claude suggested Heroku: upgrade Ruby, use one production database
+  instead of four, and add a `Procfile`. Not decided yet.
+
+## 2026-12-19: Accord dilutions can't be typed
+
+### Asked for
+
+- The dilution of an accord in a perfume shouldn't be changeable: it comes from the accord's own formula.
+- (2026-12-17) An explanation of the error when making a new version, so Jonathan could fix it on their own.
+
+### Jonathan
+
+- `2ec4359` "App functional": committed all of Claude's work from the first two sessions, and pushed it to GitHub.
+- `a1a751b`: wrapped `Version#copy` in a transaction with `save!`, so a failed copy saves nothing. Claude gave the
+  code to paste. The comment above `copy` was pasted twice (rubocop flags it).
+
+### Claude
+
+- Explained the error: the development server was started before the versions migration and still had the old
+  columns of `formula_items`. Restarting it fixed the error; the transaction stops a failed copy leaving an empty
+  version.
+- Accord rows show the accord's dilution read-only, and the model refuses a typed one.
+
+### Decisions
+
+| Decision | Why |
+| --- | --- |
+| An accord row always uses the accord's dilution | Replaces "typing a dilution overrides it" from 2026-12-17. The dilution is a result of the accord's formula. |
+| Read-only inputs instead of text cells | The row keeps the same layout and the JavaScript that fills in the numbers doesn't change. |
+
+### Left at
+
+`a1a751b`, plus the read-only accord dilution, uncommitted.
 
 ## 2026-12-17: Versions, and code in Jonathan's style
 
