@@ -38,11 +38,11 @@ module VersionsHelper
 
   # The dilution of an accord is calculated, so we round it to two decimals
   def dilution_field(item)
-    item.dilution ? without_zeros(item.dilution) : without_zeros(item.current_dilution, 2)
+    item.accord_row? ? without_zeros(item.current_dilution, 2) : without_zeros(item.dilution)
   end
 
   def alcohol_field(item)
-    item.dilution ? without_zeros(item.alcohol) : without_zeros(item.alcohol, 2)
+    item.accord_row? ? without_zeros(item.alcohol, 2) : without_zeros(item.alcohol)
   end
 
   # The options of the accord select: every version of every accord of the user

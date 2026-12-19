@@ -26,14 +26,10 @@ class VersionTest < ActiveSupport::TestCase
     accord = create_accord(@user, "Sandalwood")
     add_ingredient(accord, "materials", "Javanol", 10, 1)
     add_ingredient(accord, "materials", "Ebanol", 20, 1)
-    item = add_accord(@garden, accord, 2)
+    add_accord(@garden, accord, 2)
 
     assert_equal 15, accord.concentration
     assert_equal 0.3, @garden.concentrate_weight
-
-    # Unless another dilution is typed in the row
-    item.update(dilution: 5)
-    assert_equal 0.1, @garden.reload.concentrate_weight
   end
 
   # ----- The IFRA limits -----
@@ -94,14 +90,13 @@ class VersionTest < ActiveSupport::TestCase
     assert_equal 0.25, @garden.reload.total_weight
   end
 
-  test "a copy keeps the accord versions and their typed dilutions" do
+  test "a copy keeps the accord versions" do
     rose = create_accord(@user, "Rose")
-    add_accord(@garden, rose, 1).update(dilution: 5)
+    add_accord(@garden, rose, 1)
 
     new_item = @garden.reload.copy.formula_items.first
 
     assert_equal rose, new_item.accord_version
-    assert_equal 5, new_item.dilution
   end
 
   test "the name of a copy is the next free number" do

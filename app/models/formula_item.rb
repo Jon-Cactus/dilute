@@ -6,13 +6,14 @@ class FormulaItem < ApplicationRecord
 
   validates :section, inclusion: { in: ["accords", "base", "middle", "top", "materials"] }
   validates :dilution, presence: true, unless: :accord_row?
+  # An accord's dilution comes from its own formula, so it can't be typed in the row
+  validates :dilution, absence: true, if: :accord_row?
   validates :dilution, numericality: { greater_than_or_equal_to: 0, less_than_or_equal_to: 100 }, allow_nil: true
   validates :weight, numericality: { greater_than_or_equal_to: 0, less_than: 1_000_000 }, allow_nil: true
   validates :comment, length: { maximum: 250 }
   validate :accord_belongs_to_user
 
   before_validation :set_default_dilution, on: :create
-  before_update :use_accord_dilution, if: :accord_version_id_changed?
 
   def accord_row?
     section == "accords"
@@ -50,12 +51,12 @@ class FormulaItem < ApplicationRecord
 
   # ----- The calculations -----
 
-  # If nothing was typed in an accord row, it uses the dilution of the accord
+  # An accord row uses the dilution of the accord, worked out from the accord's own formula
   def current_dilution
-    if dilution
+    if accord_row?
+      accord_version&.concentration
+    else
       dilution
-    elsif accord_version
-      accord_version.concentration
     end
   end
 
@@ -101,10 +102,6 @@ class FormulaItem < ApplicationRecord
 
   def set_default_dilution
     self.dilution = 10 if dilution.nil? && !accord_row?
-  end
-
-  def use_accord_dilution
-    self.dilution = nil
   end
 
   def accord_belongs_to_user
