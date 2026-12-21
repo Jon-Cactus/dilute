@@ -16,6 +16,32 @@ left it (its "Left at" line), so they are listed even when nobody mentioned them
 - **Hosting.** Jonathan wants a link to share. Claude suggested Heroku: upgrade Ruby, use one production database
   instead of four, and add a `Procfile`. Not decided yet.
 
+## 2026-12-21: A beaker icon
+
+### Asked for
+
+- A beaker in `#09bc8a` as the app's icon, on the browser tab and next to "Dilute" in the nav bar.
+
+### Jonathan
+
+- `7293837`: committed the read-only accord dilution from 2026-12-19.
+
+### Claude
+
+- Drew the beaker as an SVG (`public/icon.svg`) and made the 512 px PNG from it (`public/icon.png`). The nav bar shows
+  the same SVG.
+
+### Decisions
+
+| Decision | Why |
+| --- | --- |
+| A spout and liquid, no measuring marks | Of four drafts, it was the only one still clear at 16 px, the size of a browser tab. |
+| The PNG is rendered with Chromium | ImageMagick's built-in SVG renderer left out the outline of the glass. |
+
+### Left at
+
+`7293837`, plus the beaker icon, uncommitted.
+
 ## 2026-12-19: Accord dilutions can't be typed
 
 ### Asked for

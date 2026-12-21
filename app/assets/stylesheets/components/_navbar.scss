@@ -5,10 +5,18 @@
 }
 
 .navbar-dilute .navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   color: $aqua;
   font-family: $headers-font;
   font-size: 22px;
   font-weight: 600;
+}
+
+.navbar-logo {
+  width: 26px;
+  height: 26px;
 }
 
 .navbar-dilute .nav-link {
