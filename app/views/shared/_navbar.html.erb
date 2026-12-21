@@ -1,6 +1,10 @@
 <nav class="navbar navbar-expand-sm navbar-dilute">
   <div class="container-fluid">
-    <%= link_to "Dilute", root_path, class: "navbar-brand" %>
+    <%= link_to root_path, class: "navbar-brand" do %>
+      <%# The same beaker as the browser tab, in public/icon.svg %>
+      <%= image_tag "/icon.svg", alt: "", class: "navbar-logo" %>
+      Dilute
+    <% end %>
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
